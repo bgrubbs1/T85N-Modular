@@ -7,3 +7,12 @@ This T85N repository is developed alongside, and depends on, the original frozen
 - Frozen board: three CAN FD physical paths, single-wire Classical CAN, K-Line/LIN, J1850, six shared-budget output positions, six analog input positions, microSD socket, protected nominal 12 V supply and ATtiny supervisor.
 - No physical prototype, current draw, vehicle connectivity, live transmit, thermal or load-dump qualification is established.
 - The original release records 406 fitted references, 397 top SMT and nine through-hole. The new options are unquoted planning concepts.
+
+## Background reading
+
+The project's reading list includes four owner-supplied reference documents:
+
+- Yogesh Ojha, *Car Hacking 101: Practical Guide to Exploiting CAN-Bus using Instrument Cluster Simulator*, Medium, Part I (28 pages), Part II (32 pages), and Part III (21 pages).
+- Craig Smith, *The Car Hacker’s Handbook*, No Starch Press, 2016.
+
+These references provide background for vehicle-network terminology, interpretation of recorded CAN data, instrument-cluster simulation, and defensive interface review. T85N's practical diagnostic review is scoped to recorded or synthetic data and isolated lab fixtures. The public repository records bibliographic citations; the original reference documents are retained privately.
