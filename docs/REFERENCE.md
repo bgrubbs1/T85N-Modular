@@ -17,3 +17,5 @@ The project's reading list includes the following owner-supplied references:
 - CSS Electronics, *CAN Bus – The Ultimate Guide (PDF | 240+ Pages | 17 Intros)*. The supplied three-page PDF records the guide overview.
 
 These references provide background for vehicle-network terminology, interpretation of recorded CAN data, instrument-cluster simulation, and defensive interface review. T85N's practical diagnostic review is scoped to recorded or synthetic data and isolated lab fixtures. The public repository records bibliographic citations; the original reference documents are retained privately.
+
+See the [reading-derived hardware and capture improvement backlog](READING-HARDWARE-IMPROVEMENTS.md) for full-text coverage, source checks and prioritized validation tasks.
