@@ -12,6 +12,7 @@ This is the add-on architecture around the already-designed **single 85 × 80 mm
 - [Reusable diagnostic skills package](plugins/t85n-recorded-review/README.md)
 - [Frozen interface reference](docs/REFERENCE.md)
 - [Reading-derived hardware and capture improvements](docs/READING-HARDWARE-IMPROVEMENTS.md)
+- [Fresh hardware and dock readiness checks](docs/DOCK-READINESS.md)
 - [Baseline software/model evidence](docs/VALIDATION.md)
 - [Original diagnostic-tool catalog](docs/TOOLS.md)
 - [OBD tool comparison and hardware determination](docs/OBD-CAPABILITY-REVIEW.md)
