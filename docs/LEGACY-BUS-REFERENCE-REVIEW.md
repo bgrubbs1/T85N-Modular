@@ -29,6 +29,6 @@ Unavailable links are recorded for provenance, not as evidence that their conten
 
 ## T85N disposition
 
-T85N's passive OBD dock documentation covers the specified standard connector cavities; it does not add a BMW I-BUS, MINI K-CAN, Volkswagen comfort-CAN, or Chrysler-specific interface. The nine T85N MCP tools remain local SQLite readers. Importing any future third-party capture would require a separately documented, offline parser and explicit provenance; this review adds neither hardware nor software support.
+T85N's passive OBD dock documentation covers the specified standard connector cavities; it does not add a BMW I-BUS, MINI K-CAN, Volkswagen comfort-CAN, or Chrysler-specific interface. The T85N MCP tools remain local SQLite readers. Importing any future third-party capture would require a separately documented, offline parser and explicit provenance.
 
 See the [OBD capability review](OBD-CAPABILITY-REVIEW.md), [dock connection states](../obd-pancake/Connection-states.csv), and [validation status](VALIDATION.md).

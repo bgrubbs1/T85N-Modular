@@ -15,6 +15,13 @@ MAX_EXPORT_ROWS = 250000
 MAX_INTEGER = (1 << 63) - 1
 SOURCES = {"simulated", "recorded", "bench"}
 DTC_STATES = {"stored", "pending", "permanent", "observed", "unknown"}
+CAPTURE_AUDIT_PREFIX = "capture-audit:v1:"
+CAPTURE_AUDIT_METRICS = (
+    "capture.observed_frames", "capture.timestamp_wraps", "capture.timestamp_anomalies",
+    "capture.reported_received", "capture.reported_logged", "capture.queue_drops",
+    "capture.overflow_events", "capture.summary_present", "capture.summary_consistent",
+    "capture.observed_loss", "capture.complete", "capture.invalid", "capture.incomplete",
+)
 _SCHEMA = (
     """CREATE TABLE sessions (
         id TEXT PRIMARY KEY,
@@ -326,9 +333,33 @@ def capture_status(db, session_id, limit=128):
         rows, truncated = _result_rows(conn.execute(
             """SELECT channel,COUNT(*) AS decoded_samples, MIN(timestamp_ms) AS first_ms,
                       MAX(timestamp_ms) AS last_ms FROM measurements WHERE session_id=?
-               GROUP BY channel ORDER BY channel LIMIT ?""", (session_id,limit+1)),limit)
+                 AND substr(definition,1,?)<>?
+               GROUP BY channel ORDER BY channel LIMIT ?""",
+            (session_id, len(CAPTURE_AUDIT_PREFIX), CAPTURE_AUDIT_PREFIX, limit+1)),limit)
     return {"session":session, "channels":rows, "truncated":truncated,
             "hardware_validated":False, "bus_state":"unverified; recorded sample counts only"}
+
+
+def capture_quality(db, session_id, limit=128):
+    """Read only bounded, operator-imported aggregate capture audit measurements."""
+    limit = _limit(limit)
+    metric_parameters = ",".join("?" for _ in CAPTURE_AUDIT_METRICS)
+    prefix_length = len(CAPTURE_AUDIT_PREFIX)
+    with closing(_connect(db, readonly=True)) as conn:
+        session = _session(conn, session_id)
+        rows, truncated = _result_rows(conn.execute(
+            f"""SELECT timestamp_ms,signal,unit,definition,value,channel FROM measurements
+                 WHERE session_id=? AND substr(definition,1,?)=?
+                 AND length(definition)=? AND substr(definition,?) NOT GLOB '*[^0-9a-f]*'
+                 AND channel IN ('capture','fd1','fd2','fd3')
+                 AND signal IN ({metric_parameters})
+                 ORDER BY timestamp_ms DESC,definition,channel,signal LIMIT ?""",
+            (session_id, prefix_length, CAPTURE_AUDIT_PREFIX, prefix_length + 64,
+             prefix_length + 1, *CAPTURE_AUDIT_METRICS, limit + 1)), limit)
+    return {"session":session, "metrics":rows, "truncated":truncated,
+            "observations_present":bool(rows), "hardware_validated":False,
+            "interpretation":"Operator-imported aggregate recording evidence; absent metrics are unknown. "
+                             "MCU dequeue time does not establish cross-channel event order."}
 
 
 def compare_sessions(db, left_session, right_session, signal, unit=None):

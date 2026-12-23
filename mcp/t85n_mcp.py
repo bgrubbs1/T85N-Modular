@@ -13,7 +13,7 @@ import t85n_store as store
 
 MAX_LIMIT = 128
 TOOL_NAMES = ("list_sessions", "session_summary", "query_signals", "session_snapshot",
-              "compare_sessions", "read_dtcs", "capture_status", "storage_health",
+              "compare_sessions", "read_dtcs", "capture_status", "capture_quality", "storage_health",
               "get_access_policy")
 
 
@@ -87,6 +87,10 @@ class OfflineTools:
     def capture_status(self, session_id: str, limit: int = MAX_LIMIT) -> dict:
         """Summarize observed channels and recording coverage; no live bus polling."""
         return self._session_call(store.capture_status,session_id,limit=min(max(1,limit),MAX_LIMIT))
+
+    def capture_quality(self, session_id: str, limit: int = MAX_LIMIT) -> dict:
+        """Read imported aggregate recording integrity, loss, and time-quality observations."""
+        return self._session_call(store.capture_quality, session_id, limit=min(max(1,limit),MAX_LIMIT))
 
     def storage_health(self) -> dict:
         """Report read-only storage metadata for the admitted source."""

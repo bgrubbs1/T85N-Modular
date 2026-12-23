@@ -155,9 +155,10 @@ def main():
         command.add_argument("records", type=Path)
         if name == "decode-dbc":
             command.add_argument("--dbc", required=True, type=Path)
-    export = commands.add_parser("export-parquet")
-    export.add_argument("session_id")
-    export.add_argument("output", type=Path)
+    for name in ("export-parquet", "export-mf4"):
+        export = commands.add_parser(name)
+        export.add_argument("session_id")
+        export.add_argument("output", type=Path)
     args = parser.parse_args()
     if args.command == "init":
         store.create_store(args.db)
@@ -172,8 +173,11 @@ def main():
         rows, unmatched = DbcDecoder(args.dbc).decode_records(read_jsonl(args.records))
         result = {"added": store.append_samples(args.db, args.session_id, rows),
                   "unmatched_frames": unmatched}
-    else:
+    elif args.command == "export-parquet":
         result = export_parquet(args.db, args.session_id, args.output)
+    else:
+        from t85n_mf4 import export_mf4
+        result = export_mf4(args.db, args.session_id, args.output)
     print(json.dumps(result, ensure_ascii=True))
 
 

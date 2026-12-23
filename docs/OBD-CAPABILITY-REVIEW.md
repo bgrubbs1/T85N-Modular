@@ -4,7 +4,7 @@ Reviewed 2026-12-23 against the published T85N repository and representative con
 
 ## T85N baseline
 
-The T85N MCP service exposes nine read-only tools over one startup-selected local SQLite database: session listing and summaries, recorded signal queries and snapshots, session comparisons, recorded DTCs, capture coverage, storage health and access-policy reporting. The operator CLI imports normalized samples and DTC observations, decodes supplied frame records with a user-supplied DBC, and exports measurements to Parquet.
+The T85N MCP service exposes ten read-only tools over one startup-selected local SQLite database: session listing and summaries, recorded signal queries and snapshots, session comparisons, recorded DTCs, capture coverage, capture quality, storage health and access-policy reporting. Operator CLI utilities import normalized samples, DTC observations and aggregate capture-quality reports, decode supplied frame records with a user-supplied DBC, and export numerical measurements to Parquet or optional MDF4.
 
 The older 24-tool T85L suite in [TOOLS.md](TOOLS.md) is source-reference functionality, not part of the new T85N service. T85N's MCP server does not connect to a vehicle or CAN adapter, request OBD data, clear codes, or perform ECU service. It does not currently ingest and decode raw OBD-II/ISO-TP responses.
 

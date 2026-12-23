@@ -18,9 +18,9 @@ VIN, trip and location information belong in private local files. The AI can int
 |---|---|
 | Session and recorded telemetry | list_sessions, session_summary, session_snapshot, query_signals, read_dtcs |
 | Documented signal comparison | compare_sessions |
-| Observation coverage and storage | capture_status, storage_health |
+| Observation coverage and storage | capture_status, capture_quality, storage_health |
 | Configuration-locked profile evidence | get_access_policy |
 
-The service accepts a single startup-selected SQLite database and exposes no arbitrary vehicle or write operations. Documented DBC decoding and Parquet export are explicit local operator CLI commands. The opt-in synthetic-review profile filters every session query to simulated records; recorded and bench sessions remain available for passive review.
+The service accepts a single startup-selected SQLite database and exposes read-only recorded observations. Documented DBC decoding, capture integrity audits and Parquet or optional MDF4 export are explicit local operator CLI commands. The opt-in synthetic-review profile filters every session query to simulated records; recorded and bench sessions remain available for passive review.
 
 The T85N service does not yet decode raw OBD-II/ISO-TP responses. A representative external-tool comparison, offline software recommendations, and the hardware-scope determination are documented in [OBD capability review](OBD-CAPABILITY-REVIEW.md).

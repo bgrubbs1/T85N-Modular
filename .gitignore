@@ -15,6 +15,7 @@ __pycache__/
 *.db-journal
 *.sqlite*
 *.parquet
+*.mf4
 *.log
 .env
 .env.*
@@ -25,6 +26,8 @@ __pycache__/
 *.pcapng
 *.capture.jsonl
 *.dbc
+*.ldf
+T85BENCH.DAT
 *.hex
 *.elf
 *.bin

@@ -8,6 +8,7 @@ This is the add-on architecture around the already-designed **single 85 × 80 mm
 - [J5 GNSS add-on and exact 26-contact map](j5-comms/README.md)
 - [Taller parametric case and printable fit-study files](enclosure/README.md)
 - [Local SQLite, documented DBC, Parquet and MCP](mcp/README.md)
+- [Offline capture quality, SD integrity and optional MDF4 export](docs/CAPTURE-QUALITY.md)
 - [Storage-only UNO Q bench sketch](firmware/storage_bench/README.md)
 - [Reusable diagnostic skills package](plugins/t85n-recorded-review/README.md)
 - [Frozen interface reference](docs/REFERENCE.md)

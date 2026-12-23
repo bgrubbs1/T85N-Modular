@@ -6,6 +6,7 @@
 static const char* kFile = "T85BENCH.DAT";
 static const int kCs = A5;
 static const uint32_t kMaxRecords = 4096;
+static const uint32_t kBenchmarkRecords = 256;
 SdFat32 sd;
 
 static void deselectOtherSpiDevices() {
@@ -17,7 +18,8 @@ static void deselectOtherSpiDevices() {
     }
 }
 
-static bool existingRecordsValid() {
+static bool existingRecordsValid(uint32_t& count) {
+    count = 0;
     if (!sd.exists(kFile)) {
         return true;
     }
@@ -38,6 +40,7 @@ static bool existingRecordsValid() {
             return false;
         }
     }
+    count = size / sizeof(record);
     return file.close();
 }
 
@@ -55,8 +58,9 @@ public:
 void setup() {
     Serial.begin(115200);
     deselectOtherSpiDevices();
+    uint32_t existing = 0;
     if (!sd.begin(SdSpiConfig(kCs, SHARED_SPI, SD_SCK_MHZ(4)))
-        || !existingRecordsValid()) {
+        || !existingRecordsValid(existing)) {
         Serial.println("SD init or record validation failed");
         return;
     }
@@ -65,11 +69,42 @@ void setup() {
         Serial.println("open failed");
         return;
     }
-    StorageBench bench(sink);
-    const uint8_t sample[] = {'T', '8', '5', 'N'};
-    const bool wrote = bench.enqueue(sample, sizeof(sample)) && bench.readyToSleep();
+    StorageBench bench(sink, StorageBench::maxQueuedRecords);
+    const uint32_t room = kMaxRecords - existing;
+    const uint32_t target = room < kBenchmarkRecords ? room : kBenchmarkRecords;
+    uint32_t confirmed = 0;
+    bool wrote = true;
+    const uint32_t started = millis();
+    while (confirmed < target && wrote) {
+        const uint32_t remaining = target - confirmed;
+        const size_t batch = remaining < StorageBench::maxQueuedRecords
+            ? remaining : StorageBench::maxQueuedRecords;
+        for (size_t index = 0; index < batch; ++index) {
+            const uint32_t ordinal = existing + confirmed + index;
+            const uint8_t sample[] = {'T', '8', '5', 'N',
+                uint8_t(ordinal), uint8_t(ordinal >> 8),
+                uint8_t(ordinal >> 16), uint8_t(ordinal >> 24)};
+            if (!bench.enqueue(sample, sizeof(sample))) {
+                wrote = false;
+                break;
+            }
+        }
+        if (wrote) {
+            wrote = bench.flush();
+            if (wrote) {
+                confirmed += batch;
+            }
+        }
+    }
+    if (wrote) {
+        wrote = bench.readyToSleep();
+    }
     const bool closed = sink.file.close();
     Serial.println(wrote && closed ? "sync and close reported success" : "write or sync failed");
+    Serial.print("Records with successful batch sync: ");
+    Serial.println(confirmed);
+    Serial.print("Elapsed ms: ");
+    Serial.println(millis() - started);
 }
 
 void loop() {}

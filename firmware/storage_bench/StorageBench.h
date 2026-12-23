@@ -9,27 +9,31 @@ struct StorageSink {
     virtual ~StorageSink() {}
 };
 
-// One bounded, append-only record. A failed append or sync latches the writer.
+// Bounded append-only batches. A failed append or sync latches the writer.
 class StorageBench {
 public:
     static constexpr size_t recordBytes = 16;
     static constexpr size_t maxPayload = 12;
+    static constexpr size_t maxQueuedRecords = 32;
 
-    explicit StorageBench(StorageSink& sink) : sink_(sink) {}
+    explicit StorageBench(StorageSink& sink, size_t capacity = 1)
+        : sink_(sink), capacity_(capacity),
+          failed_(capacity == 0 || capacity > maxQueuedRecords) {}
 
     bool enqueue(const uint8_t* data, size_t size) {
-        if (failed_ || queued_ || size > maxPayload || (!data && size)) {
+        if (failed_ || queued_ >= capacity_ || size > maxPayload || (!data && size)) {
             return false;
         }
-        pending_[0] = 0xa5;
-        pending_[1] = uint8_t(size);
+        uint8_t* record = pending_ + queued_ * recordBytes;
+        record[0] = 0xa5;
+        record[1] = uint8_t(size);
         for (size_t index = 0; index < maxPayload; ++index) {
-            pending_[index + 2] = index < size ? data[index] : 0;
+            record[index + 2] = index < size ? data[index] : 0;
         }
-        const uint16_t checksum = crc(pending_, recordBytes - 2);
-        pending_[14] = uint8_t(checksum);
-        pending_[15] = uint8_t(checksum >> 8);
-        queued_ = true;
+        const uint16_t checksum = crc(record, recordBytes - 2);
+        record[14] = uint8_t(checksum);
+        record[15] = uint8_t(checksum >> 8);
+        ++queued_;
         return true;
     }
 
@@ -38,11 +42,12 @@ public:
             return false;
         }
         if (queued_) {
-            if (sink_.append(pending_, recordBytes) != recordBytes) {
+            const size_t bytes = queued_ * recordBytes;
+            if (sink_.append(pending_, bytes) != bytes) {
                 failed_ = true;
                 return false;
             }
-            queued_ = false;
+            queued_ = 0;
         }
         if (!sink_.sync()) {
             failed_ = true;
@@ -77,7 +82,8 @@ private:
     }
 
     StorageSink& sink_;
-    uint8_t pending_[recordBytes];
-    bool queued_ = false;
+    const size_t capacity_;
+    uint8_t pending_[maxQueuedRecords * recordBytes];
+    size_t queued_ = 0;
     bool failed_ = false;
 };

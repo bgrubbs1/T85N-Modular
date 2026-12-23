@@ -41,6 +41,7 @@ class MCPTests(unittest.TestCase):
              ("fixture-a","fixture-b","fixture.voltage"), {"unit":None}),
             ("read_dtcs", ("fixture-a",0), ("fixture-a",), {"limit":1}),
             ("capture_status", ("fixture-a",), ("fixture-a",), {"limit":128}),
+            ("capture_quality", ("fixture-a",), ("fixture-a",), {"limit":128}),
             ("storage_health", (), (), {"source":None}),
         )
         for name,call_args,expected_args,expected_kwargs in fixtures:
@@ -62,6 +63,7 @@ class MCPTests(unittest.TestCase):
         self.assertEqual(synthetic.read_dtcs("fixture-b")["error"],"profile_denied")
         self.assertEqual(synthetic.session_snapshot("fixture-b")["error"],"profile_denied")
         self.assertEqual(synthetic.capture_status("fixture-b")["error"],"profile_denied")
+        self.assertEqual(synthetic.capture_quality("fixture-b")["error"],"profile_denied")
         self.assertEqual(synthetic.compare_sessions("fixture-a","fixture-b","fixture.voltage")["error"],
                          "profile_denied")
         self.assertEqual(synthetic.storage_health()["sessions"],1)
@@ -91,6 +93,7 @@ class MCPTests(unittest.TestCase):
                                 "signal":"fixture.voltage"},
             "read_dtcs":{"session_id":"fixture-a"},
             "capture_status":{"session_id":"fixture-a"},
+            "capture_quality":{"session_id":"fixture-a"},
             "storage_health":{}, "get_access_policy":{},
         }
         async with stdio_client(params) as (reader,writer), ClientSession(reader,writer) as session:

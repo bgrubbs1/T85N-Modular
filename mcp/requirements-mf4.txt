@@ -1,0 +1,2 @@
+# Optional offline numerical-observation export.
+asammdf==8.8.35

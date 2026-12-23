@@ -1,6 +1,6 @@
 # Local session store and diagnostic review
 
-The T85N server uses a fixed local SQLite session database with named, read-only MCP tools. The operator imports documents or previously recorded measurements and, optionally, exports a Parquet snapshot. There is no device interface or network listener. The standard passive profile reviews stored data. The opt-in synthetic-review profile restricts its data queries to sessions marked simulated. Both profiles deny live vehicle actions and MCP writes.
+The T85N server uses a fixed local SQLite session database with named, read-only MCP tools. The operator imports documents, previously recorded measurements or aggregate capture-quality reports, and exports Parquet or optional MDF4 snapshots. The standard passive profile reviews stored data. The opt-in synthetic-review profile restricts its data queries to sessions marked simulated. Both profiles deny live vehicle actions and MCP writes.
 
 ## Windows PowerShell
 
@@ -35,5 +35,24 @@ For an owner-supplied, documented DBC and already stored frame file, use the off
 The example command requires your own files. [cantools](https://cantools.readthedocs.io/en/latest/) applies only the supplied definitions and scaling. The definition hash is retained with every decoded numerical signal; unknown frame definitions are counted and skipped. Mixed units or different definition versions are separate comparison groups, and a cross-provenance difference is omitted. DTC observations retain their recorded status and time. Absence of records is unknown.
 
 Parquet exports are explicit operator actions and refuse existing output paths. The files preserve source, units, definition, timestamps and the hardware-validation flag. Keep VINs, captures, calibration exports, location information, private databases and DBCs outside version control. The recorded data's origin is operator-declared, not independently authenticated by the store.
+
+## Capture and storage integrity
+
+```powershell
+& .\.venv\Scripts\python.exe mcp\t85n_quality.py capture private\recording.capture.jsonl
+& .\.venv\Scripts\python.exe mcp\t85n_quality.py capture private\recording.capture.jsonl --db private\trips.db --session demo
+& .\.venv\Scripts\python.exe mcp\t85n_quality.py storage private\T85BENCH.DAT
+```
+
+Use an existing session matching the operator-declared source and recording start time. The capture audit imports aggregate counts and integrity flags only. The bounded read-only `capture_quality` MCP tool displays those metrics with their file digest and source. An incomplete trailer or reported loss prevents treating the recording as complete.
+
+For optional numerical-observation MDF4 export, install the separate dependency and specify a new output file.
+
+```powershell
+& .\.venv\Scripts\python.exe -m pip install -r mcp\requirements-mf4.txt
+& .\.venv\Scripts\python.exe mcp\t85n_import.py --db private\trips.db export-mf4 demo private\demo.mf4
+```
+
+See [quality and recovery semantics](../docs/CAPTURE-QUALITY.md).
 
 See [tool catalog](../docs/TOOLS.md) and [skills package](../plugins/t85n-recorded-review/README.md).
