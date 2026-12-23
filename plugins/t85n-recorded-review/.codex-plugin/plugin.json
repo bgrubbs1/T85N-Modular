@@ -1,0 +1,6 @@
+{
+  "name": "t85n-recorded-review",
+  "version": "0.1.0",
+  "description": "Review local recorded diagnostic measurements and DTCs using the read-only T85N service.",
+  "skills": "./skills/"
+}

@@ -1,0 +1,27 @@
+Pin,PCB_net,Local_function,T85N_GNSS_loom
+1,V_G129,Analog input 1,Open
+2,V_G047,Protected output 1,Open
+3,EXT_SCL,Gated management SCL,Open
+4,EXT_SDA,Gated management SDA,Open
+5,V_G130,Analog input 2,Open
+6,V_G049,Protected output 2,Open
+7,AUX_TX,Accessory UART A transmit,Open
+8,AUX_RX,Accessory UART A receive,Open
+9,V_G131,Analog input 3,Open
+10,V_G051,Protected output 3,Open
+11,SCK,Shared SPI clock,Open
+12,MISO,Shared SPI MISO,Open
+13,V_G132,Analog input 4,Open
+14,V_G053,Protected output 4,Open
+15,AUX2_RX,Accessory UART B receive,Receive-only GNSS logic candidate
+16,MOSI,Shared SPI MOSI,Open
+17,V_G133,Analog input 5,Open
+18,V_G055,Protected output 5,Open
+19,V_G134,Shared switched shunt rail,Open
+20,VEH_5V,Switched logic supply,Supply candidate after spare-current qualification
+21,V_G135,Analog input 6,Open
+22,V_G057,Protected output 6,Open
+23,V3_Q,Shared 3.3 V logic supply,Open
+24,VEH_12V,Switched vehicle-derived supply,Open
+25,GND,Signal return,Signal return
+26,GND,Signal return,Open

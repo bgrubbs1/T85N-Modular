@@ -1,0 +1,17 @@
+T85L_cavity,Frozen_PCB_connection,Mode_A_normal_passive,Mode_B_manufacturer_service_T85L,Mode_C_Ethernet_service_T85L,Fault_misinsert_or_unpowered
+1,Single-wire CAN,Pass-through,Open,Open,Open
+2,J1850 line,Pass-through,Open,Open,Open
+3,Secondary CAN,Pass-through,Open,Open,Open
+4,Chassis return,Pass-through,Open,Open,Open
+5,Signal reference,Pass-through,Open,Open,Open
+6,Primary CAN,Pass-through,Open,Open,Open
+7,Legacy line,Pass-through,Open,Open,Open
+8,Raw test land,Open,Open,Open,Open
+9,Raw test land,Open,Open,Open,Open
+10,J1850 line,Pass-through,Open,Open,Open
+11,Secondary CAN,Pass-through,Open,Open,Open
+12,Raw test land,Open,Open,Open,Open
+13,Unconnected singleton net,Open,Open,Open,Open
+14,Primary CAN,Pass-through,Open,Open,Open
+15,Legacy line,Pass-through,Open,Open,Open
+16,Protected nominal 12 V battery feed,Pass-through with original protection,Open,Open,Open

@@ -1,0 +1,26 @@
+name: Offline verification
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONPATH: mcp
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r mcp/requirements.txt
+      - run: python -B -m unittest discover -s tests -v
+      - name: Storage mock
+        run: |
+          g++ -std=c++11 -Wall -Wextra -Werror tests/storage_mock/test.cpp -o "$RUNNER_TEMP/t85n-storage-test"
+          "$RUNNER_TEMP/t85n-storage-test"

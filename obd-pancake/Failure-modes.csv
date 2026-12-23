@@ -1,0 +1,7 @@
+Fault,Safe requirement,Physical verification before deployment
+Relay contact weld or stuck selection,Physical disconnect of entire diagnostic branch before service; single qualified accessory selected,Continuity test of de-energized passive branch and fault fixture; quarantine failed assembly
+Brownout or reset,Diagnostic access defaults passive or open; service equipment independent,Power-cycle and brownout check on isolated dummy fixture
+Host software hang,Software cannot alter dock or enable service,Disconnect host and confirm stable passive/open state
+Mis-keyed accessory,Mechanical key blocks mating; ambiguous state leaves branch open,Dimensional check and attempted wrong-key fit with no power
+Backfeed from external supply,No power source on disconnected T85L branch,Independent continuity and current-limited isolation tests with no vehicle
+Vehicle load/transient,No assumed electrical or thermal qualification,Qualified automotive lab verification of selected manufactured device

@@ -1,0 +1,4 @@
+# Tested in isolated local Python 3.12; no vehicle interface is opened.
+mcp==2.3.0
+cantools==46.0.0
+pyarrow==25.0.0

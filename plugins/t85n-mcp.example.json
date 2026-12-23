@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "t85n-recorded-data": {
+      "command": "python",
+      "args": ["/local/path/to/T85N-Modular/mcp/t85n_mcp.py", "--db", "/local/path/to/recordings.db", "--profile", "passive"]
+    }
+  }
+}

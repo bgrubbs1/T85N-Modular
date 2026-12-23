@@ -1,0 +1,10 @@
+Item,Qty,Low_USD,High_USD,Notes
+GNSS receiver,1,15,35,Documented NMEA receive module
+Antenna or feed,1,5,12,Use only if receiver requires it
+Carrier bare board,1,7,15,Planning allowance
+Protection and keyed connector,1,5,12,Qualification pending
+Assembly per unit,1,8,20,Setup and supplier audit additional
+GNSS subtotal,1,40,94,Before supplier minimums shipping and tax
+Optional LTE module,1,35,80,Carrier and region compatibility pending
+Optional LTE supply and antenna,1,20,45,Independent peak-current budget
+Optional LTE increment,1,55,125,No subscription included
