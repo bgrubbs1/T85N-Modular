@@ -10,9 +10,10 @@ This T85N repository is developed alongside, and depends on, the original frozen
 
 ## Background reading
 
-The project's reading list includes four owner-supplied reference documents:
+The project's reading list includes the following owner-supplied references:
 
 - Yogesh Ojha, *Car Hacking 101: Practical Guide to Exploiting CAN-Bus using Instrument Cluster Simulator*, Medium, Part I (28 pages), Part II (32 pages), and Part III (21 pages).
 - Craig Smith, *The Car Hacker’s Handbook*, No Starch Press, 2016.
+- CSS Electronics, *CAN Bus – The Ultimate Guide (PDF | 240+ Pages | 17 Intros)*. The supplied three-page PDF records the guide overview.
 
 These references provide background for vehicle-network terminology, interpretation of recorded CAN data, instrument-cluster simulation, and defensive interface review. T85N's practical diagnostic review is scoped to recorded or synthetic data and isolated lab fixtures. The public repository records bibliographic citations; the original reference documents are retained privately.
