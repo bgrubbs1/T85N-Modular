@@ -14,6 +14,7 @@ This is the add-on architecture around the already-designed **single 85 × 80 mm
 - [Baseline software/model evidence](docs/VALIDATION.md)
 - [Original diagnostic-tool catalog](docs/TOOLS.md)
 - [OBD tool comparison and hardware determination](docs/OBD-CAPABILITY-REVIEW.md)
+- [Legacy vehicle-bus reference review](docs/LEGACY-BUS-REFERENCE-REVIEW.md)
 
 The platform provides the original three CAN FD paths (third on J901), single-wire Classical CAN, LIN/K-Line, J1850, analog observations, protected outputs and host logging architecture. The original release is pending physical validation. The base PCB, submitted manufacturing files and existing quotes remain separate.
 

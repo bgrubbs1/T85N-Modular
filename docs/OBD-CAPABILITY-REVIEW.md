@@ -40,3 +40,5 @@ SAE [J1979-2 / OBDonUDS](https://saemobilus.sae.org/standards/j1979-2_202604-e-e
 ## Evidence boundary
 
 The comparison does not change T85N's passive, local-only MCP policy. No physical prototype, real-vehicle OBD behavior, or live legacy-protocol operation is established by this review. See [validation status](VALIDATION.md) and the [OBD dock design](../obd-pancake/README.md).
+
+Historical BMW, MINI, Volkswagen, and Chrysler community bus references are separately cataloged in [legacy vehicle-bus reference review](LEGACY-BUS-REFERENCE-REVIEW.md). They do not expand T85N's supported network scope.
